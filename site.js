@@ -78,9 +78,9 @@ dl.onclick=e=>{if(e.target===dl){const r=dl.getBoundingClientRect();if(e.clientX
 dl.onkeydown=e=>{if(e.target.tagName==='VIDEO'||e.target.closest('.tl,.crs'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 /* переходы: главная, кейс брендбука, карточка */
 const mv=$('mainview'),bv=$('brandview'),cv=$('caseview'),rv=$('redview'),av=$('azmview'),yv=$('ytview'),ev=$('ecview'),nv=$('numview'),Y={};let cur='',clicked=false;
-/* страницы проектов: шапка и цифры берутся из карточки на главной */
+/* страницы проектов: шапка и цифры берутся из шаблона #cst, а у главных кейсов из карточки */
 const fold=(t,h)=>`<section class="fd"><h3 class="tab">${t}</h3><div class="bd">${h}</div></section>`;
-const csTop=(id,more='')=>{const q=s=>document.querySelector(`#${id} ${s}`),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все кейсы</a>
+const csTop=(id,more='')=>{const r=$('cst').content.querySelector(`[data-c="${id}"]`)||$(id),q=s=>r.querySelector(s),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все кейсы</a>
 ${g?`<img class="csl" src="${g.getAttribute('src')}" alt="${g.alt}">`:`<p class="csn">${q('h3').innerHTML}</p>`}<p class="csk">${q('.pjk').innerHTML}</p><h1>${q('h4').innerHTML}</h1>
 ${q('.pjn')?.outerHTML||''}${q('.pjr')?.outerHTML||''}
 ${more}</div></section>`};
