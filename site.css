@@ -308,7 +308,7 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(hover:hover) and (pointer:fine) and (min-width:861px){
 #projects :is(.pjb img,.p3 img,.pjf h3 img,.yti),#tech :is(#azl,.lcv,.rl,.ld .scr,.esv){filter:grayscale(1) contrast(1.04);transition:filter .6s cubic-bezier(.3,0,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
 #tech .lcv{transition:filter .6s cubic-bezier(.3,0,.2,1),transform .75s cubic-bezier(.16,1,.3,1)}
-#projects .pj:is(:hover,:focus-within) :is(.pjb img,.p3 img,.pjf h3 img,.yti),#tech :is(#azl,.lcv,.rl,.esv):is(:hover,:focus-within),#tech .ld:is(:hover,:focus-visible) .scr{filter:grayscale(0) contrast(1)}}
+#projects .pj:is(:hover,:focus-within) :is(.pjb img,.p3 img,.pjf h3 img,.yti),#tech :is(#azl,.lcv,.rl,.esv):is(:hover,:focus-within),#tech #ldl .ld:is(:hover,:focus-visible) .scr{filter:grayscale(0) contrast(1)}}
 /* медицинская анимация */
 .mda{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center}.mda figure{margin:0}.mda video{width:100%;aspect-ratio:9/16;object-fit:cover}.mdt p{font-size:18px;max-width:34rem;margin-top:14px}.mdt ul{list-style:none;margin:20px 0 0;padding:0}.mdt li{padding:10px 0;border-top:1px solid #3b3b42}.mdt .btn{margin-top:22px}
 @media(max-width:860px){.mda{grid-template-columns:minmax(0,1fr)}.mda figure{max-width:340px;width:100%;margin-inline:auto}}
@@ -321,3 +321,5 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 
 /* кнопки первого экрана: ширина по тексту, ровные поля */
 @media(max-width:480px){.cta .btn{flex:1 1 auto}}@media(max-width:400px){.cta .btn{font-size:15px}}@media(max-width:370px){.cta .btn{font-size:14px}}@media(max-width:345px){.cta{flex-wrap:wrap}.cta .btn{flex:1 1 100%;font-size:16px}}
+/* рамка фокуса в ленте лендингов не обрезается краями */
+.ld:focus-visible{outline:0}.ld:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}.lds:focus-visible{outline-offset:-3px}
