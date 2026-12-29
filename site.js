@@ -96,6 +96,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.atb button'),m=
 if(t){const a=t.closest('.app');a.querySelectorAll('.atb button').forEach(b=>b.setAttribute('aria-pressed',b===t));a.querySelectorAll('.apn').forEach(p=>p.hidden=p.dataset.p!==t.dataset.a);t.parentElement.scrollTo({left:t.offsetLeft-t.parentElement.offsetLeft-24,behavior:'smooth'});azmFit()}
 if(m){const s=m.previousElementSibling,o=s.classList.toggle('all');m.textContent=o?'Свернуть':'Показать целиком';m.setAttribute('aria-expanded',o);azmFit();if(!o)m.closest('.app').scrollIntoView({block:'start',behavior:'instant'})}});
 document.addEventListener('load',e=>{if(e.target.closest?.('.ash'))azmFit()},true);addEventListener('resize',azmFit);
+$('azl').innerHTML=azmApp();azmFit();
 const azmPage=()=>csTop('p-azm',`<div class="cs2 cs3"><div><h2>О&nbsp;проекте</h2><p>${AZM.about}</p></div><div><h2>Исходная точка</h2><p>${AZM.start}</p></div><div><h2>Моя роль</h2><p>${AZM.role}</p></div></div>`)+steps(AZM.work)+`
 <section><div class="w"><h2>Ключевые технологические решения</h2><div class="csd cst"><article><h3>${AZM.key[0][0]}</h3><p>${AZM.key[0][1]}</p>
 <ol class="flow"><li><h4>Источники данных</h4><ul><li>GetCourse</li><li>UTM‑метки</li><li>История продаж</li></ul></li><li><h4>API и&nbsp;обработка данных</h4></li><li><h4>Единый бизнес‑дашборд</h4><ul><li>Выручка</li><li>Конверсии</li><li>Динамика</li><li>Ученики</li></ul></li></ol></article>
