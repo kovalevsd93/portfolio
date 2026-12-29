@@ -141,7 +141,7 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 @media(min-width:861px){.hero::before{background:linear-gradient(90deg,var(--bg) 30%,rgb(11 11 13/.9) 47%,rgb(11 11 13/.72) 54%,rgb(11 11 13/.2) 66%,rgb(11 11 13/.12)),linear-gradient(rgb(11 11 13/.35),transparent 30%)}}
 .soc .soc-inst{width:44px;height:44px;display:grid;place-items:center}
 /* текущие проекты: папки с брендом и описанием */
-#projects{padding-top:clamp(48px,5vw,76px);padding-bottom:clamp(56px,7vw,100px)}
+#projects{padding-top:clamp(48px,5vw,76px);padding-bottom:0}#tech{padding-top:clamp(68px,8.5vw,122px)}
 .pjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g);margin-top:clamp(24px,2.6vw,36px);--g:clamp(20px,2.6vw,36px);--u:calc((100cqw - var(--g))/200)}#projects .w{container-type:inline-size}
 .pj{display:flex;flex-direction:column;--rr:26px}
 .pjb{position:relative;height:calc(var(--u)*36);overflow:hidden;border-radius:var(--rr) var(--rr) 0 0}
