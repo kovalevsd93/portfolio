@@ -18,7 +18,7 @@ const wall=$('wall'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const cols=COLS.map((s,c)=>{const e=document.createElement('div');e.className='wl';e.style.setProperty('--a',c-3);let y=0;
 const t=s.split(' ').map(q=>{const[k,n,id,r]=q.split(':'),h=W/(r||(k==='v'?TALL.includes(n)?.5625:WIDE.includes(n)?1.7778:1.6:1.6)),a=document.createElement('a');
 a.href=id==='brandbook'?'#brandbook':'#w-'+id;a.tabIndex=-1;a.style.height=h+'px';a.title=by(id).t;
-a.innerHTML=k==='v'?`<video class="tv" muted loop playsinline preload="none" poster="video/w/${n}.webp" data-s="video/w/${n}.mp4"></video>`:`<img src="img/w/${n}.webp" alt="" decoding="async" draggable="false">`;
+a.innerHTML=k==='v'?`<video class="tv" muted loop playsinline preload="none" poster="video/w/${n}.webp?v=2" data-s="video/w/${n}.mp4?v=2"></video>`:`<img src="img/w/${n}.webp?v=2" alt="" decoding="async" draggable="false">`;
 e.append(a);const o={a,h,y,v:a.querySelector('video')};if(o.v){o.v.muted=true;if(CANVAS)paint(o)}y+=h+GAP;return o});
 box.append(e);const o={e,t,H:y,M:Math.max(...t.map(o=>o.h)),off:c*173,dir:c%2?1:-1,q:1,to:1};
 e.onpointerenter=v=>{if(v.pointerType==='mouse')o.to=0};e.onpointerleave=()=>o.to=1;return o});

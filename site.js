@@ -7,7 +7,7 @@ const watch=()=>document.querySelectorAll('.dev:not([data-w])').forEach(d=>{d.da
 const fig=i=>{const x=by(i);return`<figure><a href="${go(x)}"><div class="fr dev${x.v?' ply':''}"><img src="${pic(x)}" alt=""></div><figcaption><b>${x.t}.</b> ${x.s}</figcaption></a></figure>`};
 /* показ сайта: окно браузера с живой записью и списком разделов */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const siteV=x=>x.id.slice(2);
+const siteV=x=>x.id.slice(2),VV='?v=2';/* метка новых записей */
 const bar=x=>`<div class="bb"><i></i><i></i><i></i><span>${x.u||x.t}</span>`;
 const tour=x=>{const red=TOURS[x.id],c=(k,t)=>`<button type="button" data-k="${k}"><span>${t}</span></button>`;
 return`<div class="tour" data-t="${x.id}"><div class="br">${bar(x)}<button type="button" class="pp"></button></div><div class="scr"><video class="tv" muted playsinline preload="none"></video></div></div><p class="cap" aria-live="polite"></p><div class="tl${red?' gr':''}">${red?red.map(([h,l])=>`<div role="group" aria-label="${h}"><h4>${h}</h4>${l.map(([k,t])=>c(k,t)).join('')}</div>`).join(''):PARTS[siteV(x)].map((t,i)=>c(siteV(x)+i,t)).join('')}</div></div>`};
@@ -17,7 +17,11 @@ const live=v=>{if(v._go)return v._go();if(v._in&&!v._off&&(!dl.open||dl.contains
 const liveAll=()=>document.querySelectorAll('.tour .tv,.rl .tv').forEach(live);
 function tourOn(root){root.querySelectorAll('.tour:not([data-on])').forEach(el=>{el.dataset.on=1;const x=by(el.dataset.t),red=TOURS[x.id],v=el.querySelector('video'),pp=el.querySelector('.pp'),bs=[...el.querySelectorAll('.tl button')],L=red?red.flatMap(g=>g[1]):PARTS[siteV(x)].map((t,i)=>[siteV(x)+i,t,'']);let n=-1;v._off=calm;
 const mark=i=>{if(i===n)return;if(bs[n]){bs[n].removeAttribute('aria-current');bs[n].style.removeProperty('--q')}n=i;const b=bs[i];b.setAttribute('aria-current','true');const tl=el.querySelector('.tl');if(tl.scrollWidth>tl.clientWidth+4)tl.scrollTo({left:b.getBoundingClientRect().left-tl.getBoundingClientRect().left+tl.scrollLeft-24,behavior:calm?'auto':'smooth'})};
-const load=i=>{mark(i);const k=L[i][0];el.classList.toggle('ph1',/phone$/.test(k));v.poster=`video/t/${k}.jpg`;v.src=`video/t/${k}.mp4`;el.querySelector('.cap').textContent=L[i][2];live(v)};
+/* новый экран проявляется поверх старого, следующий загружается заранее */
+const nxt=document.createElement('video');nxt.muted=true;nxt.preload='auto';
+const melt=()=>{const s=v.parentNode;s.querySelectorAll('.mlt').forEach(c=>c.remove());if(calm||n<0||v.readyState<2)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.className='mlt'+(el.classList.contains('ph1')?' mp':'');c.getContext('2d').drawImage(v,0,0);s.append(c);let done=0;const out=()=>{if(done++)return;c.classList.add('go');setTimeout(()=>c.remove(),650)};v.addEventListener('loadeddata',()=>requestAnimationFrame(out),{once:true});setTimeout(out,2500)};
+v.addEventListener('playing',()=>{if(n>=0){const u=`video/t/${L[(n+1)%L.length][0]}.mp4${VV}`;if(nxt.dataset.u!==u){nxt.dataset.u=u;nxt.src=u}}});
+const load=i=>{melt();mark(i);const k=L[i][0];el.classList.toggle('ph1',/phone$/.test(k));v.poster=`video/t/${k}.jpg${VV}`;v.src=`video/t/${k}.mp4${VV}`;el.querySelector('.cap').textContent=L[i][2];live(v)};
 if(!red)el.querySelector('.cap').hidden=true;load(0);v.onended=()=>load((n+1)%L.length);
 v.ontimeupdate=()=>bs[n].style.setProperty('--q',v.currentTime/(v.duration||1));
 bs.forEach((b,i)=>b.onclick=()=>{v._off=false;load(i)});
