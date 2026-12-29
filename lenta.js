@@ -1,14 +1,14 @@
 /* Лента: колода, лента в объёме, спираль, папки. Всё управляется прокруткой. */
 {
 const sec=$('lenta'),stage=$('stage'),cardsL=$('lcards'),backs=$('lbacks'),fronts=$('lfronts'),cap=$('lcap');
-const ORD=['speech','map','s-red','sailor','brandbook','s-kpt','mama','repair','c-blue','s-online','chat','red','c-orange','s-year','meat','zprr','c-speech','fire','multi','s-rech','g-amz','samurai','alalia'];
+const ORD=['speech','map','s-red','sailor','brandbook','s-kpt','mama','repair','c-blue','s-online','chat','red','c-orange','redbrand','s-year','meat','zprr','c-speech','fire','multi','s-rech','g-amz','samurai','alalia'];
 /* вихрь карточек выключен; вернуть: VIHR=true */
 const VIHR=false,calm=!VIHR||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
 const letters=(el,s)=>{el.setAttribute('aria-label',s);el.innerHTML=[...s].map(c=>`<i aria-hidden="true">${c===' '?'&nbsp;':c}</i>`).join('');return[...el.children]};
 const T1=letters($('lt1'),'Работы'),T2=letters($('lt2'),'Реализованные решения');
 const F=FOLDERS.map(f=>{const b=document.createElement('div'),a=document.createElement('a');b.className='fb';a.className='ff';a.href='#f-'+f.id;b.innerHTML='<i></i>';a.innerHTML=`<b>${f.t}</b><span>${f.s}</span>`;backs.append(b);fronts.append(a);const o={b,a,lift:0,to:0};a.onpointerenter=a.onfocus=()=>{o.to=1;run()};a.onpointerleave=a.onblur=()=>{o.to=0;run()};return o});
-const N=ORD.length,A=ORD.map((id,i)=>{const x=by(id),e=document.createElement('a'),fi=FOLDERS.indexOf(folderOf(id));e.className='lc';e.href=id==='brandbook'?'#brandbook':'#w-'+id;e.tabIndex=-1;e.innerHTML=`<img src="img/t/${id}.webp" alt="" decoding="async" draggable="false">`;cardsL.append(e);return{x,e,i,fi,k:FOLDERS[fi].i.indexOf(id),tall:!!x.tall,f:'',vis:true}});
+const N=ORD.length,A=ORD.map((id,i)=>{const x=by(id),e=document.createElement('a'),fi=FOLDERS.indexOf(folderOf(id));e.className='lc';e.href=go(x);e.tabIndex=-1;e.innerHTML=`<img src="img/t/${id}.webp" alt="" decoding="async" draggable="false">`;cardsL.append(e);return{x,e,i,fi,k:FOLDERS[fi].i.indexOf(id),tall:!!x.tall,f:'',vis:true}});
 let vw=0,vh=0,W=0,LW=0,D=0,fw=0,fh=0,p=-1,vel=0,raf=0,shown=-1;
 function size(){if(!sec.offsetHeight)return;vw=stage.clientWidth;vh=stage.clientHeight;const m=vw<700;LW=Math.min(vw*(m?.8:.46),vh*.86,680);const th=Math.min(vh*(m?.5:.6),LW*1.15);D=Math.max(vw*.6,440);
 let at=0;A.forEach((c,i)=>{const film=c.x.k==='video'&&!c.tall,sq=c.x.id==='g-amz';c.w=c.tall?th*.5625:c.x.car?th*.72:sq?th*.8:LW;c.h=c.tall?th:c.x.car?th*.9:sq?th*.8:LW/(film?1.7778:1.6);if(i)at+=A[i-1].w/2+c.w/2+(m?18:30);c.at=at;c.e.style.width=c.w+'px';c.e.style.height=c.h+'px';c.e.style.margin=`${-c.h/2}px 0 0 ${-c.w/2}px`});W=at;

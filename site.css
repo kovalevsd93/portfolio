@@ -236,3 +236,5 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(max-width:374px){.cta .btn{padding:0 13px;font-size:16px}}
 .ff b{margin-top:calc(var(--fh)*.47)}.ff span{left:clamp(12px,1.6vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:699px){.ff b{margin-top:calc(var(--fh)*.42)}.ff span{bottom:9px}}@media(max-width:374px){.ff span{font-size:12px}}
 .abt .pjc{margin-bottom:0!important}
+/* фирменный стиль РЕД */
+.rbn .b-m{background:#0f0e0d;box-shadow:inset 0 0 0 1px var(--line)}.rbn .b-m .rbs{width:76%;stroke-width:inherit}.rbn .b-l{background:#f2f0eb!important}.rbn .b-p i:first-child{box-shadow:inset 0 0 0 1px var(--line)}.info+.bento{margin-top:clamp(56px,7vw,100px)}
