@@ -79,7 +79,7 @@ dl.addEventListener('cancel',e=>{e.preventDefault();shut()});dl.addEventListener
 dl.onclick=e=>{if(e.target===dl){const r=dl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}};
 dl.onkeydown=e=>{if(e.target.tagName==='VIDEO'||e.target.closest('.tl,.crs'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
 /* переходы: главная, кейс брендбука, карточка */
-const mv=$('mainview'),bv=$('brandview'),cv=$('caseview'),rv=$('redview'),av=$('azmview'),yv=$('ytview'),ev=$('ecview'),Y={};let cur='',clicked=false;
+const mv=$('mainview'),bv=$('brandview'),cv=$('caseview'),rv=$('redview'),av=$('azmview'),yv=$('ytview'),ev=$('ecview'),nv=$('numview'),Y={};let cur='',clicked=false;
 /* страницы проектов: шапка и цифры берутся из карточки на главной */
 const fold=(t,h)=>`<section class="fd"><h3 class="tab">${t}</h3><div class="bd">${h}</div></section>`;
 const csTop=(id,more='')=>{const q=s=>document.querySelector(`#${id} ${s}`),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все проекты</a>
@@ -114,6 +114,11 @@ const ecPage=()=>csTop('p-ecm',`<div class="cs2 ec2"><div><h2>О&nbsp;проек
 <section><div class="w"><h2>Потенциал для&nbsp;бизнеса</h2><div class="csd ecp">${ECM.pot.map(t=>`<article><p>${t}</p></article>`).join('')}</div></div></section>
 <section><div class="w"><div class="csq"><h2>Статус проекта</h2><p>${ECM.status}</p></div></div></section>
 <section class="csm"><div class="w"><h2>Материалы проекта</h2>${fold('AI‑фотография',part('Карточки для&nbsp;Amazon','Фото товара и&nbsp;инфографика в&nbsp;фирменных цветах PartsBroz для&nbsp;галереи товара.',`<div class="wide ytg yt3 pbg">${ECM.gal.map(([k,t])=>`<figure>${pbi(k,t,1000,1000)}<figcaption><b>${t}</b></figcaption></figure>`).join('')}</div>`))}${fold('AI‑аватар',part('Представитель компании','Два варианта ведущего в&nbsp;фирменной форме PartsBroz и&nbsp;двухминутная видеоинструкция на&nbsp;английском.',`<div class="wide one">${vf('repair')}</div><div class="wide ytg pbm">${pbi('man1','AI‑ведущий в чёрной форме PartsBroz',1371,1148)}${pbi('man2','AI‑ведущий в синей форме PartsBroz',1371,1148)}</div>`))}${fold('Анимация',part('Замена ремня','Как устроен механизм и&nbsp;как поменять ремень, шаг за&nbsp;шагом.',clips({...by('g-amz'),m:[]})))}</div></section>`;
+/* Numerology App: экраны вертикальные, по четыре в ряд */
+const numi=(k,t)=>`<figure><img src="img/num-${k}.webp" width="720" height="1280" alt="Экран приложения: ${t}" loading="lazy" decoding="async"><figcaption>${t}</figcaption></figure>`;
+const numPage=()=>csTop('p-num',`<div class="cs2"><div><h2>О&nbsp;проекте</h2><p>${NUM.about}</p></div><div><h2>Статус проекта</h2><p>${NUM.status}</p></div></div>`)+steps(NUM.work,'Реализованные решения')+`
+<section><div class="w"><h2>Продуктовые механики</h2><div class="csd cs4">${NUM.mech.map(([t,d])=>`<article><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div></section>
+<section class="csm"><div class="w"><h2>Материалы проекта</h2>${fold('Сценарии',part('Приложение в&nbsp;работе','От анкеты до&nbsp;результата, которым можно поделиться. Имя и&nbsp;дата рождения на&nbsp;экранах вымышленные.',clips({cl:NUM.cl,m:[]}).replace('class="gx"','class="ng"').replace(/<\/div>$/,numi('story','Карточка для Stories')+'</div>')))}${fold('Экраны',part('Семь разделов','Все разделы результата и&nbsp;английская версия приложения.',`<div class="ng">${NUM.scr.map(([k,t])=>numi(k,t)).join('')}</div>`))}</div></section>`;
 const rech=()=>csTop('p-speech',`<div class="cs2"><div><h2>О&nbsp;проекте</h2><p>${RECH.about}</p></div><div><h2>Моя роль</h2><p>${RECH.role}</p></div></div>`)+`
 ${steps(RECH.work)}
 <section><div class="w"><div class="csq"><h2>Ключевое продуктовое решение</h2><p>${RECH.key}</p></div></div></section>
@@ -124,7 +129,8 @@ const PG={brandbook:{el:bv,t:'Брендбук «Путь к речи», Ста�
 red:{el:rv,t:'Радиология РЕД, Станислав Ковалев',make(){fill(rv,redPage())}},
 akademiya:{el:av,t:'Академия здорового мышления, Станислав Ковалев',make(){fill(av,azmPage())}},
 youtube:{el:yv,t:'AI Content Production, Станислав Ковалев',make(){fill(yv,ytPage())}},
-ecommerce:{el:ev,t:'AI for E‑commerce, Станислав Ковалев',make(){fill(ev,ecPage())}}};
+ecommerce:{el:ev,t:'AI for E‑commerce, Станислав Ковалев',make(){fill(ev,ecPage())}},
+numerology:{el:nv,t:'Numerology App, Станислав Ковалев',make(){fill(nv,numPage())}}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;clicked=true;if(!dl.open)Y[cur]=scrollY;if(a.hash.startsWith('#w-'))inside=true},true);
 const jump=t=>scrollTo({top:t,behavior:'instant'});
 const show=k=>{document.querySelectorAll('video').forEach(v=>v.pause());mv.hidden=!!k;for(const n in PG)PG[n].el.hidden=n!==k;cur=k;document.title=k?PG[k].t:'Станислав Ковалев, портфолио'};

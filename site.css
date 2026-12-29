@@ -222,3 +222,8 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 #ecview h1{max-width:23ch;font-size:clamp(30px,4.4vw,60px)}.ec2{margin-top:clamp(36px,4vw,60px)}.ecp p{font-size:clamp(19px,1.6vw,23px)!important;line-height:1.4!important;color:var(--ink)!important}
 .pbm{margin-top:16px!important}@media(max-width:860px){.pbg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px}.pbg img,.pbm img{border-radius:16px}}
 @media(min-width:861px){#ecview .gx figure:nth-child(n){grid-column:span 2}}
+/* Numerology App */
+#numview h1{max-width:23ch;font-size:clamp(30px,4.4vw,60px)}
+.csd.cs4 article{grid-column:span 3}@media(max-width:1000px){.csd.cs4 article{grid-column:span 6}}
+.ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}.ng figure{margin:0}.ng video,.ng figure>img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}.ng figure>img{border-radius:20px}.ng :is(.rv,figure>img){box-shadow:0 0 0 1px #303036}.ng figcaption{padding-top:12px;font-size:16px;line-height:1.35;color:var(--soft)}
+@media(max-width:860px){.ng{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
