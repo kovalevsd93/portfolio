@@ -6,8 +6,8 @@ const ORD=['speech','map','s-red','sailor','brandbook','s-kpt','mama','repair','
 const VIHR=false,calm=!VIHR||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
 const letters=(el,s)=>{el.setAttribute('aria-label',s);el.innerHTML=[...s].map(c=>`<i aria-hidden="true">${c===' '?'&nbsp;':c}</i>`).join('');return[...el.children]};
-const T1=letters($('lt1'),'Работы'),T2=letters($('lt2'),'Всё по папкам');
-const F=FOLDERS.map(f=>{const n=f.i.length,b=document.createElement('div'),a=document.createElement('a');b.className='fb';a.className='ff';a.href='#f-'+f.id;b.innerHTML='<i></i>';a.innerHTML=`<small>${f.s}</small><b>${f.t}</b><span>${n} ${n===1?'работа':n<5?'работы':'работ'}</span>`;backs.append(b);fronts.append(a);const o={b,a,lift:0,to:0};a.onpointerenter=a.onfocus=()=>{o.to=1;run()};a.onpointerleave=a.onblur=()=>{o.to=0;run()};return o});
+const T1=letters($('lt1'),'Работы'),T2=letters($('lt2'),'Реализованные решения');
+const F=FOLDERS.map(f=>{const b=document.createElement('div'),a=document.createElement('a');b.className='fb';a.className='ff';a.href='#f-'+f.id;b.innerHTML='<i></i>';a.innerHTML=`<b>${f.t}</b><span>${f.s}</span>`;backs.append(b);fronts.append(a);const o={b,a,lift:0,to:0};a.onpointerenter=a.onfocus=()=>{o.to=1;run()};a.onpointerleave=a.onblur=()=>{o.to=0;run()};return o});
 const N=ORD.length,A=ORD.map((id,i)=>{const x=by(id),e=document.createElement('a'),fi=FOLDERS.indexOf(folderOf(id));e.className='lc';e.href=id==='brandbook'?'#brandbook':'#w-'+id;e.tabIndex=-1;e.innerHTML=`<img src="img/t/${id}.webp" alt="" decoding="async" draggable="false">`;cardsL.append(e);return{x,e,i,fi,k:FOLDERS[fi].i.indexOf(id),tall:!!x.tall,f:'',vis:true}});
 let vw=0,vh=0,W=0,LW=0,D=0,fw=0,fh=0,p=-1,vel=0,raf=0,shown=-1;
 function size(){if(!sec.offsetHeight)return;vw=stage.clientWidth;vh=stage.clientHeight;const m=vw<700;LW=Math.min(vw*(m?.8:.46),vh*.86,680);const th=Math.min(vh*(m?.5:.6),LW*1.15);D=Math.max(vw*.6,440);

@@ -6,7 +6,8 @@ const eye=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 const watch=()=>document.querySelectorAll('.dev:not([data-w])').forEach(d=>{d.dataset.w=1;eye.observe(d)});
 /* услуги */
 const fig=i=>{const x=by(i);return`<figure><a href="${go(x)}"><div class="fr dev${x.v?' ply':''}"><img src="${pic(x)}" alt=""></div><figcaption><b>${x.t}.</b> ${x.s}</figcaption></a></figure>`};
-function need(n){$('opts').innerHTML=SERVICES.map((s,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===n}">${s.t}</button>`).join('');const s=SERVICES[n];$('ans').innerHTML=`<p>${s.d}</p><div class="ex">${s.ex.map(fig).join('')}</div><a class="btn" href="${tg('Здравствуйте! Интересует услуга: '+s.t+'. ')}" target="_blank" rel="noopener">Обсудить эту услугу</a>`;watch()}
+const cfig=k=>{const [h,m,t,s]=CASES[k];return`<figure><a href="${h}"><div class="fr dev"><img src="img/t/${m}.webp" alt=""></div><figcaption><b>${t}.</b> ${s}</figcaption></a></figure>`};
+function need(n){$('opts').innerHTML=SERVICES.map((s,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===n}">${s.t}</button>`).join('');const s=SERVICES[n];$('ans').innerHTML=`<p>${s.d}</p><div class="ex">${s.ex.map(cfig).join('')}</div><a class="btn" href="${tg('Здравствуйте! Хочу обсудить проект. Задача: '+s.t.toLowerCase()+'. ')}" target="_blank" rel="noopener">Обсудить проект</a>`;watch()}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('opts').scrollLeft;need(+b.dataset.n);$('opts').scrollLeft=x;$('opts').children[b.dataset.n].focus({preventScroll:true})}};
 /* показ сайта: окно браузера с живой записью и списком разделов */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -64,13 +65,13 @@ car:f=>f.i.map(i=>{const x=by(i);return part(x.t,x.d,strip(x),`<a href="${go(x)}
 reels:f=>part('<span class="l2">Рилсы<br>с&nbsp;использованием аватара</span>','Создание сценария с нуля, создание аватара и монтаж.',`<div class="reels">${f.i.filter(i=>!by(i).ml).map(rl).join('')}</div>`)+`<article class="case mlc" id="multi"><div class="mlh"><h3>${by('multi').t}</h3><p>${by('multi').d}</p></div>${langs(by('multi'))}</article>`,
 brand:()=>`<div class="bento dev"><div class="b-m"><svg viewBox="10 20 80 60" aria-label="Знак: одна непрерывная линия"><path d="M19 71C31 33 46 33 50 50S69 69 82 28"/></svg></div><div class="b-l"><img src="img/logo.svg" alt="Логотип «Путь к речи»"></div><div class="b-p" aria-label="Палитра">${['#6a5fc9','#3e3e54','#a9a8c8','#e7e6f5','#f8e6ec','#e4f1ea'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><img class="b-g" src="img/bot-greeting.jpg" alt="Приветствие в боте">${['b1','b6','b5'].map(n=>`<img class="b-s" src="img/${n}.jpg" alt="Слайд карусели">`).join('')}</div>${info(by('brandbook'),'<a class="btn" href="#brandbook">Смотреть весь кейс</a>')}`,
 gr:()=>part(by('g-amz').t,by('g-amz').d,clips(by('g-amz')),`<a href="#w-g-amz">`)};
-$('fds').innerHTML=FOLDERS.map(f=>`<section class="fd" id="f-${f.id}"><h2 class="tab">${f.t} <span>${f.i.length}</span></h2><div class="bd">${IN[f.id](f)}</div></section>`).join('');
+$('fds').innerHTML=FOLDERS.map(f=>`<section class="fd" id="f-${f.id}"><h2 class="tab">${f.t}</h2><div class="bd">${IN[f.id](f)}</div></section>`).join('');
 /* мини-сайты оживают под курсором */
 if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.mini').forEach(a=>{const v=a.querySelector('video');a.onmouseenter=a.onfocus=()=>v.play().catch(()=>{});a.onmouseleave=a.onblur=()=>v.pause()});
 /* карточка работы */
 const dl=$('dl');let now=null,inside=false;
 function open(x){now=x;const m=$('dm'),site=/^s-/.test(x.id)||!!TOURS[x.id],two=x.m&&x.m.length===2&&/^m-/.test(x.m[1]);m.className='med '+(x.v||x.m.length===1?'one':two?'row':'many')+(x.tall?' tall':'');m.classList.toggle('st',site);m.classList.toggle('mlm',!!x.ml);if(x.car)m.className='med mcr';if(x.cl)m.className='med mcl';$('pv').hidden=$('nx').hidden=folderOf(x.id).i.length<2;m.innerHTML=site?tour(x):x.cl?clips(x):x.car?strip(x):x.ml?langs(x):x.v?film(x):(two||x.m.length===1?z=>z:z=>`<div>${z}</div>`)(x.m.map((n,i)=>`<img src="img/${n}.jpg" alt="${x.t}${i?', изображение '+(i+1):''}">`).join(''));m.scrollTop=0;
-$('di').innerHTML=`<h2 id="dt">${x.t}</h2><p class="s">${folderOf(x.id).t}, ${(x.s[0].toLowerCase()+x.s.slice(1))}</p><p>${x.d}</p>${pts(x)}<div class="acts">${link(x)}<a class="btn" href="${tg('Здравствуйте! Хочу похожее на «'+x.t+'». ')}" target="_blank" rel="noopener">Хочу похожее</a></div>`;
+$('di').innerHTML=`<h2 id="dt">${x.t}</h2><p class="s">${folderOf(x.id).t}, ${(x.s[0].toLowerCase()+x.s.slice(1))}</p><p>${x.d}</p>${pts(x)}<div class="acts">${link(x)}<a class="btn" href="${tg('Здравствуйте! Хочу обсудить проект. На сайте заинтересовало «'+x.t+'». ')}" target="_blank" rel="noopener">Обсудить проект</a></div>`;
 if(!dl.open)dl.showModal();dl.scrollTop=0;if(site)tourOn(m);if(x.ml||x.cl)reelsOn(m);if(x.car)stripsOn(m);liveAll()}
 const step=d=>{const l=folderOf(now.id).i.map(by);const x=l[(l.indexOf(now)+d+l.length)%l.length];try{history.replaceState(null,'','#w-'+x.id)}catch{}open(x)};
 const shut=()=>{if(inside){inside=false;history.back()}else{try{history.replaceState(null,'',cur?'#'+cur:'#folders')}catch{}}dl.close()};
@@ -82,7 +83,7 @@ dl.onkeydown=e=>{if(e.target.tagName==='VIDEO'||e.target.closest('.tl,.crs'))ret
 const mv=$('mainview'),bv=$('brandview'),cv=$('caseview'),rv=$('redview'),av=$('azmview'),yv=$('ytview'),ev=$('ecview'),nv=$('numview'),Y={};let cur='',clicked=false;
 /* страницы проектов: шапка и цифры берутся из карточки на главной */
 const fold=(t,h)=>`<section class="fd"><h3 class="tab">${t}</h3><div class="bd">${h}</div></section>`;
-const csTop=(id,more='')=>{const q=s=>document.querySelector(`#${id} ${s}`),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все проекты</a>
+const csTop=(id,more='')=>{const q=s=>document.querySelector(`#${id} ${s}`),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все кейсы</a>
 ${g?`<img class="csl" src="${g.getAttribute('src')}" alt="${g.alt}">`:`<p class="csn">${q('h3').innerHTML}</p>`}<p class="csk">${q('.pjk').innerHTML}</p><h1>${q('h4').innerHTML}</h1>
 ${q('.pjn')?.outerHTML||''}
 ${more}</div></section>`};
