@@ -318,3 +318,6 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 #about .abt{grid-template-columns:minmax(0,1fr)}
 /* лендинги на внутренних страницах листаются как на главной */
 .scr.pg{container-type:size;cursor:pointer}.scr.pg.run .lpg{animation-play-state:running}.tour:has(.pg) .tl button::after{transition:transform .14s linear}
+
+/* кнопки первого экрана: ширина по тексту, ровные поля */
+@media(max-width:480px){.cta .btn{flex:1 1 auto}}@media(max-width:400px){.cta .btn{font-size:15px}}@media(max-width:370px){.cta .btn{font-size:14px}}@media(max-width:345px){.cta{flex-wrap:wrap}.cta .btn{flex:1 1 100%;font-size:16px}}
