@@ -162,7 +162,7 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 .gx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 20px}.gx figure{grid-column:span 2;margin:0}.gx figure:nth-child(-n+2){grid-column:span 3}
 .gx video,.gx figure>img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.gx figure>img{border-radius:20px}.gx figcaption{padding-top:12px;font-size:16px;color:var(--soft)}
 .rv.mute .rs,.ctl [hidden]{display:none}.med.mcl{display:block;padding:20px;overflow-y:auto}
-@media(max-width:860px){.gx{gap:20px 12px}.gx figure:nth-child(-n+3){grid-column:span 6}.gx figure{grid-column:span 3}.med.mcl{padding:12px}}
+@media(max-width:860px){.gx{gap:20px 12px}.gx figure:nth-child(n){grid-column:span 3}.gx figure:nth-child(-n+2){grid-column:span 6}.gx figure{grid-column:span 3}.med.mcl{padding:12px}}
 .mlh .l2{display:block;white-space:nowrap;font-size:min(1em,2.75vw)}@media(max-width:860px){.mlh .l2{font-size:min(1em,6.4vw)}}
 .pjc{margin-bottom:22px!important}.pjf .pjm{margin-top:auto}.pjf .pjk{font-size:16px;color:var(--soft)}.pjf h4{margin:14px 0 12px;font-size:clamp(22px,var(--u)*4.6,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 .pjn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin:28px 0;padding:28px 0;border:solid var(--line);border-width:1px 0}.pjn div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.pjn dd{margin:0;font-size:clamp(22px,var(--u,3.6px)*7.4,42px);line-height:1.1;font-weight:600;letter-spacing:-.025em;white-space:nowrap}.pjn dt{margin-top:8px;font-size:16px;line-height:1.35;color:var(--soft)}
@@ -221,3 +221,4 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 @media(min-width:1241px){.p3{grid-template-columns:repeat(3,minmax(0,1fr))}.p3 li{display:block}.p3 li div{margin-top:12px}}
 #ecview h1{max-width:23ch;font-size:clamp(30px,4.4vw,60px)}.ec2{margin-top:clamp(36px,4vw,60px)}.ecp p{font-size:clamp(19px,1.6vw,23px)!important;line-height:1.4!important;color:var(--ink)!important}
 .pbm{margin-top:16px!important}@media(max-width:860px){.pbg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px}.pbg img,.pbm img{border-radius:16px}}
+@media(min-width:861px){#ecview .gx figure:nth-child(n){grid-column:span 2}}
