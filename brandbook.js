@@ -18,7 +18,7 @@ const BRANDBOOK=`
 @media(prefers-reduced-motion:reduce){.sg path{animation:none}}
 </style>
 <div class="bcase">
-<section class="first"><div class="w"><a class="bk" href="#folders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все проекты</a>
+<section class="first"><div class="w"><a class="bk" href="#put-k-rechi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К кейсу «Путь к&nbsp;речи»</a>
 <div class="ld one"><h1>Фирменный&nbsp;стиль<br>«Путь&nbsp;к&nbsp;речи»</h1></div>
 <div class="sg"><svg viewBox="8 18 86 62" role="img" aria-label="Знак: одна непрерывная линия"><path pathLength="1" d="${LINE}"/></svg></div></div></section>
 <section><div class="w tw"><h2>Идея</h2><div><p>Мама приходит на платформу тревожной и уставшей. Бренд должен успокаивать и давать опору, без сюсюканья и без больничной холодности.</p><p>Знак нарисован одной непрерывной линией. Это путь от «ребёнок не говорит» к понятному плану действий и одновременно звуковая волна.</p><p>Характер: спокойный, тёплый, экспертный, честный.</p></div></div></section>

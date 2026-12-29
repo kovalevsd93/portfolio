@@ -71,7 +71,7 @@ function open(x){now=x;const m=$('dm'),site=/^s-/.test(x.id)||!!TOURS[x.id],two=
 $('di').innerHTML=`<h2 id="dt">${x.t}</h2><p class="s">${folderOf(x.id).t}, ${(x.s[0].toLowerCase()+x.s.slice(1))}</p><p>${x.d}</p>${pts(x)}<div class="acts">${link(x)}<a class="btn" href="${tg('Здравствуйте! Хочу обсудить проект. На сайте заинтересовало «'+x.t+'». ')}" target="_blank" rel="noopener">Обсудить проект</a></div>`;
 if(!dl.open)dl.showModal();dl.scrollTop=0;if(site)tourOn(m);if(x.ml||x.cl)reelsOn(m);if(x.car)stripsOn(m);liveAll()}
 const step=d=>{const l=folderOf(now.id).i.map(by);const x=l[(l.indexOf(now)+d+l.length)%l.length];try{history.replaceState(null,'','#w-'+x.id)}catch{}open(x)};
-const shut=()=>{if(inside){inside=false;history.back()}else{try{history.replaceState(null,'',cur?'#'+cur:'#folders')}catch{}}dl.close()};
+const shut=()=>{if(inside){inside=false;history.back()}else{try{history.replaceState(null,'',cur?'#'+cur:location.pathname+location.search)}catch{}}dl.close()};
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('cl').onclick=shut;
 dl.addEventListener('cancel',e=>{e.preventDefault();shut()});dl.addEventListener('close',()=>{$('dm').innerHTML='';liveAll()});
 dl.onclick=e=>{if(e.target===dl){const r=dl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()}};
@@ -122,7 +122,7 @@ ${steps(RECH.work)}
 <section><div class="w"><div class="csq"><h2>Ключевое продуктовое решение</h2><p>${RECH.key}</p></div></div></section>
 <section class="csm"><div class="w"><h2>Материалы проекта</h2>${fold('Платформа',`<article class="case tc">${tour(by('speech'))}${info(by('speech'))}</article>`)}${fold('Рилсы',part('<span class="l2">Рилсы<br>с&nbsp;использованием аватара</span>','Создание сценария с нуля, создание аватара и монтаж.',`<div class="reels">${['chat','map','alalia','mama','zprr'].map(rl).join('')}</div>`))}${fold('Фирменный стиль',speechBrand())}${fold('Карусель',IN.car({i:['c-speech']}))}</div></section>`;
 const fill=(el,h)=>{el.innerHTML=h;tourOn(el);reelsOn(el);stripsOn(el);miniOn(el)};
-const foldPage=f=>`<section class="first fpg"><div class="w"><a class="bk" href="#folders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все решения</a><h1>${f.t}</h1><p class="csk">${f.s}</p><div class="bd fpb">${IN[f.id](f)}</div></div></section>`;
+const foldPage=f=>`<section class="first fpg"><div class="w"><a class="bk" href="#tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>На главную</a><h1>${f.t}</h1><p class="csk">${f.s}</p><div class="bd fpb">${IN[f.id](f)}</div></div></section>`;
 const PG={'red-brandbook':{el:$('redbrandview'),t:'Брендбук «Радиология РЕД», Станислав Ковалев',make(){this.el.innerHTML=REDBRAND;redbrand(this.el)}},
 brandbook:{el:bv,t:'Брендбук «Путь к речи», Станислав Ковалев',make(){bv.innerHTML=BRANDBOOK;brandbook()}},
 'put-k-rechi':{el:cv,t:'Путь к речи, Станислав Ковалев',make(){fill(cv,rech())}},

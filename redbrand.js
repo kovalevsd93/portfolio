@@ -14,7 +14,7 @@ const REDBRAND=BRANDBOOK.match(/<style>[\s\S]*?<\/style>/)[0]+`
 @media(max-width:860px){.rbt,.rui{grid-template-columns:minmax(0,1fr)}.rb .rbs{width:72%}.rb .hi .bx{height:200px}.rb .c4.w{grid-column:span 12}.rbt>div,.rbh,.rui{border-radius:24px}.rb .im .c4{grid-column:span 6}.rb .im .c4:first-child{grid-column:span 12}.rb .st .c4{grid-column:span 4}.rb .st img.f{border-radius:14px}}
 </style>
 <div class="bcase rb">
-<section class="first"><div class="w"><a class="bk" href="#folders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все решения</a>
+<section class="first"><div class="w"><a class="bk" href="#red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К кейсу «Радиология РЕД»</a>
 <div class="ld one"><h1>Фирменный&nbsp;стиль<br>«Радиология&nbsp;РЕД»</h1></div>
 <div class="sg">${RBLOGO}</div></div></section>
 <section><div class="w tw"><h2>Идея</h2><div><p>Рентгенолог весь день смотрит на&nbsp;снимки в&nbsp;тёмном кабинете. Стиль говорит на&nbsp;его языке: чёрный экран и&nbsp;подписи как в&nbsp;программе просмотра.</p><p>Главный на&nbsp;странице всегда снимок. Цвет только показывает, куда смотреть.</p><p>Характер: точный, спокойный, врачебный.</p></div></div></section>
