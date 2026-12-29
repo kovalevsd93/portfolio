@@ -356,3 +356,8 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(min-width:861px) and (max-width:1100px){.mq{width:25rem}.mq li{font-size:17px!important}}
 /* телефон: строка ролей заканчивается ровно под названием города */
 @media(max-width:480px){.nm .dts{font-size:calc((100vw - 72px)/var(--rl,24))}}@media(max-width:860px){.idm{max-width:420px}.idm .dts{font-size:calc((min(100vw - 36px,420px) - 36px)/var(--rl,24))}}
+/* телефон, главная: без значков соцсетей; фото и плашка ниже, за спиной больше кадров; --g просвет над головой */
+@media(max-width:860px){.say .soc{display:none}.hero{--g:clamp(16px,(100svh - 580px)*.45,72px);--mh:clamp(220px,100svh - var(--sh) - var(--g),min(109vw,526px));--k:.6;--sh:350px}
+.me{margin:var(--g) 0 -84px}
+.hero::before{background:linear-gradient(var(--bg) calc(100% - var(--mh) - var(--g) - 14px),rgb(11 11 13/.16) calc(100% - var(--mh) - var(--g) + 40px))}}
+@media(max-width:480px){.hero{--sh:334px}}@media(max-width:409px){.hero{--sh:328px}}@media(max-width:389px){.hero{--sh:342px}}@media(max-width:374px){.hero{--sh:360px}}@media(max-width:345px){.hero{--sh:424px}}
