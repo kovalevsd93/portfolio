@@ -54,7 +54,7 @@ const part=(t,d,h,a)=>`<article class="case prt"><div class="mlh"><h3>${a?a+t+'<
 function stripsOn(root){root.querySelectorAll('.cr').forEach(c=>{const s=c.querySelector('.crs'),a=c.querySelector('.cl'),b=c.querySelector('.cn'),up=()=>{a.disabled=s.scrollLeft<8;b.disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-8},st=()=>{const w=s.children[1].offsetLeft-s.children[0].offsetLeft;return Math.max(1,Math.floor(s.clientWidth/w)-1)*w};a.onclick=()=>s.scrollBy({left:-st(),behavior:calm?'auto':'smooth'});b.onclick=()=>s.scrollBy({left:st(),behavior:calm?'auto':'smooth'});s.addEventListener('scroll',up,{passive:true});new ResizeObserver(up).observe(s);up()})}
 const redPlat=()=>`<article class="case"><div class="panel pr dev"><img src="img/red-norm.jpg" alt="Справочник нормы"><img class="ph" src="img/m-red.jpg" alt="Калькуляторы на телефоне"></div>${info(by('red'))}</article>`;
 const speechBrand=()=>`<div class="bento dev"><div class="b-m"><svg viewBox="10 20 80 60" aria-label="Знак: одна непрерывная линия"><path d="M19 71C31 33 46 33 50 50S69 69 82 28"/></svg></div><div class="b-l"><img src="img/logo.svg" alt="Логотип «Путь к речи»"></div><div class="b-p" aria-label="Палитра">${['#6a5fc9','#3e3e54','#a9a8c8','#e7e6f5','#f8e6ec','#e4f1ea'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><img class="b-g" src="img/bot-greeting.jpg" alt="Приветствие в боте">${['b1','b6','b5'].map(n=>`<img class="b-s" src="img/${n}.jpg" alt="Слайд карусели">`).join('')}</div>${info(by('brandbook'),'<a class="btn" href="#brandbook">Смотреть весь кейс</a>')}`;
-const redBento=()=>`<div class="bento dev rbn"><div class="b-m">${RBSCAN()}</div><div class="b-l"><img src="img/rb-dark.webp" alt="Логотип «Радиология РЕД» для светлого фона"></div><div class="b-p" aria-label="Палитра">${['#0f0e0d','#f2f0eb','#6f8fc9','#4a6798','#948a80','#ff0000'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><img class="b-g" src="img/red-platform.jpg" alt="Платформа в фирменном стиле">${['img/c-blue-1.jpg','img/rb-c3.webp','img/rb-ru.webp'].map(n=>`<img class="b-s" src="${n}" alt="Слайд в фирменном стиле">`).join('')}</div>${info(by('redbrand'),'<a class="btn" href="#red-brandbook">Смотреть весь кейс</a>')}`;
+const redBento=()=>`<div class="bento dev rbn"><div class="b-m">${RBLOGO}</div><div class="b-l"><img src="img/rb-dark.webp" alt="Логотип «Радиология РЕД» для светлого фона"></div><div class="b-p" aria-label="Палитра">${['#0f0e0d','#f2f0eb','#6f8fc9','#4a6798','#948a80','#ff0000'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><img class="b-g" src="img/red-platform.jpg" alt="Платформа в фирменном стиле">${['img/c-blue-1.jpg','img/rb-c3.webp','img/rb-ru.webp'].map(n=>`<img class="b-s" src="${n}" alt="Слайд в фирменном стиле">`).join('')}</div>${info(by('redbrand'),'<a class="btn" href="#red-brandbook">Смотреть весь кейс</a>')}`;
 const IN={
 plat:()=>`<article class="case tc">${tour(by('speech'))}${info(by('speech'))}</article>${redPlat()}<article class="case tc">${tour(by('s-red'))}${info(by('s-red'))}</article>`,
 site:f=>`<div class="g2">${f.i.map(mini).join('')}</div>`,
@@ -63,9 +63,8 @@ car:f=>f.i.map(i=>{const x=by(i);return part(x.t,x.d,strip(x),`<a href="${go(x)}
 reels:f=>part('<span class="l2">Рилсы<br>с&nbsp;использованием аватара</span>','Создание сценария с нуля, создание аватара и монтаж.',`<div class="reels">${f.i.filter(i=>!by(i).ml).map(rl).join('')}</div>`)+`<article class="case mlc" id="multi"><div class="mlh"><h3>${by('multi').t}</h3><p>${by('multi').d}</p></div>${langs(by('multi'))}</article>`,
 brand:()=>speechBrand()+redBento(),
 gr:()=>part(by('g-amz').t,by('g-amz').d,clips(by('g-amz')),`<a href="#w-g-amz">`)};
-$('fds').innerHTML=FOLDERS.map(f=>`<section class="fd" id="f-${f.id}"><h2 class="tab">${f.t}</h2><div class="bd">${IN[f.id](f)}</div></section>`).join('');
 /* мини-сайты оживают под курсором */
-if(!calm&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.mini').forEach(a=>{const v=a.querySelector('video');a.onmouseenter=a.onfocus=()=>v.play().catch(()=>{});a.onmouseleave=a.onblur=()=>v.pause()});
+const miniOn=root=>{if(!calm&&matchMedia('(hover:hover)').matches)root.querySelectorAll('.mini').forEach(a=>{const v=a.querySelector('video');a.onmouseenter=a.onfocus=()=>v.play().catch(()=>{});a.onmouseleave=a.onblur=()=>v.pause()})};
 /* карточка работы */
 const dl=$('dl');let now=null,inside=false;
 function open(x){now=x;const m=$('dm'),site=/^s-/.test(x.id)||!!TOURS[x.id],two=x.m&&x.m.length===2&&/^m-/.test(x.m[1]);m.className='med '+(x.v||x.m.length===1?'one':two?'row':'many')+(x.tall?' tall':'');m.classList.toggle('st',site);m.classList.toggle('mlm',!!x.ml);if(x.car)m.className='med mcr';if(x.cl)m.className='med mcl';$('pv').hidden=$('nx').hidden=folderOf(x.id).i.length<2;m.innerHTML=site?tour(x):x.cl?clips(x):x.car?strip(x):x.ml?langs(x):x.v?film(x):(two||x.m.length===1?z=>z:z=>`<div>${z}</div>`)(x.m.map((n,i)=>`<img src="img/${n}.jpg" alt="${x.t}${i?', изображение '+(i+1):''}">`).join(''));m.scrollTop=0;
@@ -122,7 +121,8 @@ const rech=()=>csTop('p-speech',`<div class="cs2"><div><h2>О&nbsp;проект�
 ${steps(RECH.work)}
 <section><div class="w"><div class="csq"><h2>Ключевое продуктовое решение</h2><p>${RECH.key}</p></div></div></section>
 <section class="csm"><div class="w"><h2>Материалы проекта</h2>${fold('Платформа',`<article class="case tc">${tour(by('speech'))}${info(by('speech'))}</article>`)}${fold('Рилсы',part('<span class="l2">Рилсы<br>с&nbsp;использованием аватара</span>','Создание сценария с нуля, создание аватара и монтаж.',`<div class="reels">${['chat','map','alalia','mama','zprr'].map(rl).join('')}</div>`))}${fold('Фирменный стиль',speechBrand())}${fold('Карусель',IN.car({i:['c-speech']}))}</div></section>`;
-const fill=(el,h)=>{el.innerHTML=h;tourOn(el);reelsOn(el);stripsOn(el)};
+const fill=(el,h)=>{el.innerHTML=h;tourOn(el);reelsOn(el);stripsOn(el);miniOn(el)};
+const foldPage=f=>`<section class="first fpg"><div class="w"><a class="bk" href="#folders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все решения</a><h1>${f.t}</h1><p class="csk">${f.s}</p><div class="bd fpb">${IN[f.id](f)}</div></div></section>`;
 const PG={'red-brandbook':{el:$('redbrandview'),t:'Брендбук «Радиология РЕД», Станислав Ковалев',make(){this.el.innerHTML=REDBRAND;redbrand(this.el)}},
 brandbook:{el:bv,t:'Брендбук «Путь к речи», Станислав Ковалев',make(){bv.innerHTML=BRANDBOOK;brandbook()}},
 'put-k-rechi':{el:cv,t:'Путь к речи, Станислав Ковалев',make(){fill(cv,rech())}},
@@ -131,6 +131,8 @@ akademiya:{el:av,t:'Академия здорового мышления, Ста
 youtube:{el:yv,t:'AI Content Production, Станислав Ковалев',make(){fill(yv,ytPage())}},
 ecommerce:{el:ev,t:'AI for E‑commerce, Станислав Ковалев',make(){fill(ev,ecPage())}},
 numerology:{el:nv,t:'Numerology App, Станислав Ковалев',make(){fill(nv,numPage())}}};
+/* у каждой папки своя страница */
+FOLDERS.forEach(f=>{const el=f===FOLDERS[0]?$('foldview'):$('foldview').cloneNode();if(!el.isConnected){el.id='foldview-'+f.id;$('foldview').after(el)}PG['f-'+f.id]={el,t:f.t+', Станислав Ковалев',make(){fill(el,foldPage(f))}}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;clicked=true;if(!dl.open)Y[cur]=scrollY;if(a.hash.startsWith('#w-'))inside=true},true);
 const jump=t=>scrollTo({top:t,behavior:'instant'});
 const show=k=>{document.querySelectorAll('video').forEach(v=>v.pause());mv.hidden=!!k;for(const n in PG)PG[n].el.hidden=n!==k;cur=k;document.title=k?PG[k].t:'Станислав Ковалев, портфолио'};
