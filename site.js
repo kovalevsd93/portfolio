@@ -98,23 +98,22 @@ if(m){const s=m.previousElementSibling,o=s.classList.toggle('all');m.textContent
 document.addEventListener('load',e=>{if(e.target.closest?.('.ash'))azmFit()},true);addEventListener('resize',azmFit);
 $('azl').innerHTML=azmApp();azmFit();
 $('avl').innerHTML=['chat','map','alalia','mama','zprr'].map(rl).join('');
-/* лента сайтов: едет сама и слушается пальца с инерцией; внутри окна страница плавно листается целиком */
-{const el=$('ldl'),H={'s-year':[1280,5200],'s-rech':[1280,5105],'s-kpt':[1280,5365],'s-online':[1280,4800]},
-one=i=>{const x=by(i),k=siteV(x),[w,h]=H[i];return`<a class="ld" href="${go(x)}" draggable="false"><div class="br">${bar(x)}</div><div class="scr"><picture><source media="(max-width:860px)" srcset="img/lp-${k}-m.webp"><img class="lpg" src="img/lp-${k}.webp" width="${w}" height="${h}" alt="" draggable="false" decoding="async"></picture></div></div><b>${x.t}</b><span>${x.s}</span></a>`};
+/* сайты: внутри окна страница плавно листается от первого экрана до конца; ряд окон двигают пальцем или мышью, с инерцией */
+{const el=$('ldl'),H={'s-year':[1200,11467],'s-rech':[1200,10476],'s-kpt':[1200,9162],'s-online':[1200,6673]},
+one=i=>{const x=by(i),k=siteV(x),[w,h]=H[i];return`<a class="ld" href="${go(x)}" draggable="false"><div class="br">${bar(x)}</div><div class="scr"><picture><source media="(max-width:860px)" srcset="img/lp-${k}-m.webp?v=2"><img class="lpg" style="--d:${((h/w-.63)*4.8).toFixed(1)}s" src="img/lp-${k}.webp?v=2" width="${w}" height="${h}" alt="" draggable="false" decoding="async"></picture></div></div><b>${x.t}</b><span>${x.s}</span></a>`};
 el.innerHTML=Object.keys(H).map(one).join('');
-const C=[...el.children],SPD=calm?0:.045,DEC=420;let L=[],W=0,T=1,E=0,x=0,v=SPD,vis=false,over=false,foc=false,last=0,id=0,d=null,moved=false;
+const C=[...el.children],DEC=420;let L=[],W=0,T=1,E=0,x=0,v=0,vis=false,last=0,id=0,d=null,moved=false;
 const fit=()=>{L=C.map(c=>c.offsetLeft);W=C[0].offsetWidth;E=L[0];T=(L[1]-L[0])*C.length;draw()};
 const draw=()=>C.forEach((c,i)=>{const p=((L[i]-E-x+W+E)%T+T)%T-W-E;c.style.transform=`translate3d(${(p-L[i]+E).toFixed(3)}px,0,0)`});
-const step=t=>{id=0;if(!vis)return;const dt=Math.min(50,t-last);last=t;if(!d){const to=over||foc||dl.open?0:SPD;v=to+(v-to)*Math.exp(-dt/DEC);x+=v*dt;draw()}id=requestAnimationFrame(step)};
+const step=t=>{id=0;if(!vis)return;const dt=Math.min(50,t-last);last=t;if(!d){v*=Math.exp(-dt/DEC);if(Math.abs(v)<.004)v=0;else{x+=v*dt;draw()}}id=requestAnimationFrame(step)};
 el.addEventListener('pointerdown',e=>{if(e.button)return;d={id:e.pointerId,x:e.clientX,x0:x,h:[[e.timeStamp,e.clientX]]};moved=false;v=0});
 el.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const m=e.clientX-d.x;if(!moved&&Math.abs(m)>6){moved=true;d.x=e.clientX;el.setPointerCapture(d.id);el.classList.add('drag')}if(moved){x=d.x0-(e.clientX-d.x);d.h.push([e.timeStamp,e.clientX]);d.h=d.h.filter(q=>e.timeStamp-q[0]<100);draw()}});
-const up=e=>{if(!d||e.pointerId!==d.id)return;const a=d.h[0],b=d.h[d.h.length-1];v=moved&&b[0]>a[0]&&e.timeStamp-b[0]<80?Math.max(-4,Math.min(4,-(b[1]-a[1])/(b[0]-a[0]))):0;d=null;el.classList.remove('drag');foc=false};
+const up=e=>{if(!d||e.pointerId!==d.id)return;const a=d.h[0],b=d.h[d.h.length-1];v=moved&&b[0]>a[0]&&e.timeStamp-b[0]<80?Math.max(-4,Math.min(4,-(b[1]-a[1])/(b[0]-a[0]))):0;d=null;el.classList.remove('drag')};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);el.addEventListener('dragstart',e=>e.preventDefault());
 el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();v=0;x+=e.deltaX;draw()},{passive:false});
-el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});el.addEventListener('pointerleave',()=>{over=false});
 el.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&e.target===el){e.preventDefault();v=k*1.4}});
-el.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;foc=true;const i=C.indexOf(e.target);if(i>=0){v=0;x=L[i]-E;draw()}el.scrollLeft=0});el.addEventListener('focusout',()=>{foc=false});el.addEventListener('scroll',()=>{el.scrollLeft=0});
+el.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const i=C.indexOf(e.target);if(i>=0){v=0;x=L[i]-E;draw()}el.scrollLeft=0});el.addEventListener('scroll',()=>{el.scrollLeft=0});
 new ResizeObserver(fit).observe(el);
 new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;el.classList.toggle('run',vis);if(vis&&!id){last=performance.now();id=requestAnimationFrame(step)}}).observe(el)}
 const azmPage=()=>csTop('p-azm',`<div class="cs2 cs3"><div><h2>О&nbsp;проекте</h2><p>${AZM.about}</p></div><div><h2>Исходная точка</h2><p>${AZM.start}</p></div><div><h2>Моя роль</h2><p>${AZM.role}</p></div></div>`)+steps(AZM.work)+`
