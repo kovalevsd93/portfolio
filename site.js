@@ -5,9 +5,6 @@ const eye=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 const watch=()=>document.querySelectorAll('.dev:not([data-w])').forEach(d=>{d.dataset.w=1;eye.observe(d)});
 /* услуги */
 const fig=i=>{const x=by(i);return`<figure><a href="${go(x)}"><div class="fr dev${x.v?' ply':''}"><img src="${pic(x)}" alt=""></div><figcaption><b>${x.t}.</b> ${x.s}</figcaption></a></figure>`};
-const cfig=k=>{const [h,m,t,s]=CASES[k];return`<figure><a href="${h}"><div class="fr dev"><img src="img/t/${m}.webp" alt=""></div><figcaption><b>${t}.</b> ${s}</figcaption></a></figure>`};
-function need(n){$('opts').innerHTML=SERVICES.map((s,i)=>`<button type="button" data-n="${i}" aria-pressed="${i===n}">${s.t}</button>`).join('');const s=SERVICES[n];$('ans').innerHTML=`<p>${s.d}</p><div class="ex">${s.ex.map(cfig).join('')}</div><a class="btn" href="${tg('Здравствуйте! Хочу обсудить проект. Задача: '+s.t.toLowerCase()+'. ')}" target="_blank" rel="noopener">Обсудить проект</a>`;watch()}
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('opts').scrollLeft;need(+b.dataset.n);$('opts').scrollLeft=x;$('opts').children[b.dataset.n].focus({preventScroll:true})}};
 /* показ сайта: окно браузера с живой записью и списком разделов */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const siteV=x=>x.id.slice(2);
@@ -86,7 +83,7 @@ const mv=$('mainview'),bv=$('brandview'),cv=$('caseview'),rv=$('redview'),av=$('
 const fold=(t,h)=>`<section class="fd"><h3 class="tab">${t}</h3><div class="bd">${h}</div></section>`;
 const csTop=(id,more='')=>{const q=s=>document.querySelector(`#${id} ${s}`),g=q('h3 img');return`<section class="first"><div class="w"><a class="bk" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все кейсы</a>
 ${g?`<img class="csl" src="${g.getAttribute('src')}" alt="${g.alt}">`:`<p class="csn">${q('h3').innerHTML}</p>`}<p class="csk">${q('.pjk').innerHTML}</p><h1>${q('h4').innerHTML}</h1>
-${q('.pjn')?.outerHTML||''}
+${q('.pjn')?.outerHTML||''}${q('.pjr')?.outerHTML||''}
 ${more}</div></section>`};
 const steps=(l,h='Ключевые направления работы')=>`<section><div class="w"><h2>${h}</h2><ol class="csw">${l.map(([t,l],i)=>`<li><span aria-hidden="true">0${i+1}</span><h3>${t}</h3><ul>${l.map(q=>`<li>${q}</li>`).join('')}</ul></li>`).join('')}</ol></div></section>`;
 const redPage=()=>csTop('p-red',`<div class="cs2 cs3"><div><h2>О&nbsp;проекте</h2><p>${REDP.about}</p></div><div><h2>Исходная точка</h2><p>${REDP.start}</p></div><div><h2>Моя роль</h2><p>${REDP.role}</p></div></div>`)+steps(REDP.work)+`
@@ -144,5 +141,5 @@ if(h==='contact'&&cur)return;
 if(cur&&!(!cur.endsWith('brandbook')&&h.startsWith('w-'))){show('');const t=c&&document.getElementById(h);t?t.scrollIntoView({behavior:'instant'}):jump(Y['']||0);dispatchEvent(new Event('resize'))}
 if(h.startsWith('w-')){const x=by(h.slice(2));if(x)open(x)}else if(dl.open){inside=false;dl.close()}}
 addEventListener('hashchange',route);
-need(0);watch();tourOn(document);reelsOn(document);stripsOn(document);route();
+watch();tourOn(document);reelsOn(document);stripsOn(document);route();
 }

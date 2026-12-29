@@ -238,3 +238,34 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 .abt .pjc{margin-bottom:0!important}
 /* фирменный стиль РЕД */
 .rbn .b-m{background:#0f0e0d;box-shadow:inset 0 0 0 1px var(--line)}.rbn .b-m .rbs{width:76%;stroke-width:inherit}.rbn .b-l{background:#f2f0eb!important}.rbn .b-p i:first-child{box-shadow:inset 0 0 0 1px var(--line)}.info+.bento{margin-top:clamp(56px,7vw,100px)}
+/* главный экран: длинный подзаголовок и две кнопки в ряд на телефоне */
+.say .lead{white-space:normal;text-wrap:pretty}
+@media(min-width:1101px){.say .lead{max-width:33rem}}
+@media(max-width:860px){.say .lead{display:block;max-width:34rem;margin-top:14px;font-size:17px;line-height:1.45}}
+@media(max-width:560px){.cta{flex-wrap:nowrap}.cta .btn{flex:1;padding:0 8px;white-space:nowrap;justify-content:center;text-align:center}}
+/* второй блок: с чем приходят */
+#need{padding-top:clamp(48px,5vw,76px);padding-bottom:0}
+.wns{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,auto);gap:0 14px;margin-top:clamp(24px,3vw,44px)}
+.wn{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:clamp(22px,2.4vw,34px);border-radius:26px;background:linear-gradient(165deg,#232327,#131315 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.06);color:var(--ink);text-decoration:none;transition:box-shadow .3s}
+.wn:hover{box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 0 0 1px rgb(255 255 255/.26)}
+.wn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wn h3{margin:26px 0 14px;font-size:clamp(23px,2.1vw,30px);line-height:1.18;text-wrap:balance}
+.wn p{font-size:18px;line-height:1.5;color:#c9cad2}.wn small{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--soft)}
+@media(max-width:860px){.wns{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px}.wn{grid-row:auto;grid-template-rows:none}.wn h3{margin:18px 0 10px}.wn p{font-size:17px}.wn small{margin-top:16px;padding-top:14px}}
+/* достижения словами */
+.pjr{list-style:none;margin:0 0 28px;padding:0 0 28px;border-bottom:1px solid var(--line)}.pjr li{padding:13px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.35;font-weight:600}.pjr li:first-child{padding-top:0;border-top:0}.pjr li:last-child{padding-bottom:0}
+.pjn+.pjr{margin-top:0}.pjw .pjn:has(+.pjr){margin-bottom:20px;padding-bottom:20px}
+@media(max-width:860px){.pwb>.pjr:first-child{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}}
+.csv .pjr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px);margin:clamp(30px,4vw,52px) 0;padding:0;border:0}.csv .pjr li,.csv .pjr li:first-child{padding:18px 0;border-top:1px solid var(--line);font-size:clamp(19px,1.7vw,24px)}.csv .pjn+.pjr{margin-top:0}.csv .pjn:has(+.pjr){grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0;border-bottom:0}
+@media(max-width:860px){.csv .pjr{grid-template-columns:minmax(0,1fr)}.csv .pjr li,.csv .pjr li:first-child{padding:14px 0}}
+/* обо мне: рассказ; как работаем: четыре шага */
+.abp{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px);margin-top:clamp(24px,2.8vw,40px)}.abp p{font-size:19px;line-height:1.55;color:#c9cad2;max-width:36rem;text-wrap:pretty}.abp p+p{margin-top:18px}
+.csd.abt article:last-child{grid-column:span 3!important}
+.hw{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0}.hw li{display:grid;grid-template-columns:clamp(70px,9vw,130px) minmax(0,5fr) minmax(0,7fr);gap:0 clamp(16px,2.6vw,36px);align-items:baseline;padding:clamp(22px,2.3vw,32px) 0;border-top:1px solid var(--line)}.hw li:last-child{border-bottom:1px solid var(--line)}
+.hw span{font-size:clamp(32px,3.6vw,52px);line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--soft);font-variant-numeric:tabular-nums}.hw h3{font-size:clamp(22px,2.1vw,30px);line-height:1.2}.hw p{font-size:18px;line-height:1.5;color:#c9cad2}
+@media(max-width:860px){.abp{grid-template-columns:minmax(0,1fr);gap:18px}.abp p{font-size:18px}.hw li{grid-template-columns:52px minmax(0,1fr);gap:6px 14px}.hw p{grid-column:2;font-size:17px}}
+@media(max-width:1000px){.csd.abt article:last-child{grid-column:1/-1!important}}
+/* финальный призыв */
+.end>div{flex:0 1 30rem}.end p{font-size:19px;line-height:1.5;color:#c9cad2;margin-bottom:24px;text-wrap:pretty}.end .btn{white-space:nowrap}
+@media(max-width:860px){.end>div{flex-basis:100%}.end p{font-size:18px}}
+@media(max-width:560px){.end .btn{display:flex;justify-content:center;padding-inline:12px}}
