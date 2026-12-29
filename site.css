@@ -346,3 +346,13 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(max-width:860px) and (prefers-reduced-motion:reduce){.mq{display:none}.say .dirs{display:flex!important}}
 /* телефон: роли под именем в одну строку */
 @media(max-width:860px){.nm .dts{flex-wrap:nowrap;margin-top:4px;font-size:clamp(10px,3.3vw,15px)}.idm{padding-inline:18px}.idm .loc{right:18px}}
+/* телефон, главная: весь первый экран вместе с плашкой имени помещается над панелью браузера; --sh высота текста и плашки без фото */
+@media(max-width:860px){.hero{--mh:clamp(220px,100svh - var(--sh),min(109vw,526px));padding-top:16px}.say .lead{margin-top:10px;line-height:1.4}.mq{margin-block:12px 14px}.soc{margin-top:2px}}
+@media(max-width:860px){.hero{--sh:422px}}@media(max-width:480px){.hero{--sh:402px}}@media(max-width:389px){.hero{--sh:410px}}@media(max-width:374px){.hero{--sh:430px}}@media(max-width:345px){.hero{--sh:494px}}
+/* компьютер: та же бегущая строка, в границах прежней строки */
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){.say .dirs{display:none!important}.mq{display:block;overflow:hidden;width:31rem;max-width:100%;margin:16px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 56px),transparent)}
+.mq>div{display:flex;width:max-content;animation:mq 46s linear infinite;will-change:transform;backface-visibility:hidden}.mq:hover>div{animation-play-state:paused}
+.mq ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.mq li{flex:none;font-size:19px;line-height:1.5;font-weight:500;white-space:nowrap}.mq li::after{content:"·";padding:0 .5em;color:var(--soft)}}
+@media(min-width:861px) and (max-width:1100px){.mq{width:25rem}.mq li{font-size:17px!important}}
+/* телефон: строка ролей заканчивается ровно под названием города */
+@media(max-width:480px){.nm .dts{font-size:calc((100vw - 72px)/var(--rl,24))}}@media(max-width:860px){.idm{max-width:420px}.idm .dts{font-size:calc((min(100vw - 36px,420px) - 36px)/var(--rl,24))}}
