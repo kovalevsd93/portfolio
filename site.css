@@ -344,3 +344,5 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 .say .dirs{display:none!important}.hero{--mh:clamp(300px,100svh - 360px,min(109vw,526px))}}
 @keyframes mq{to{transform:translate3d(-50%,0,0)}}
 @media(max-width:860px) and (prefers-reduced-motion:reduce){.mq{display:none}.say .dirs{display:flex!important}}
+/* телефон: роли под именем в одну строку */
+@media(max-width:860px){.nm .dts{flex-wrap:nowrap;margin-top:4px;font-size:clamp(10px,3.3vw,15px)}.idm{padding-inline:18px}.idm .loc{right:18px}}
