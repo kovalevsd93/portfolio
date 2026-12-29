@@ -323,3 +323,6 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(max-width:480px){.cta .btn{flex:1 1 auto}}@media(max-width:400px){.cta .btn{font-size:15px}}@media(max-width:370px){.cta .btn{font-size:14px}}@media(max-width:345px){.cta{flex-wrap:wrap}.cta .btn{flex:1 1 100%;font-size:16px}}
 /* рамка фокуса в ленте лендингов не обрезается краями */
 .ld:focus-visible{outline:0}.ld:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}.lds:focus-visible{outline-offset:-3px}
+/* где я сейчас: в верхней плашке, на телефоне в строке с именем */
+.loc{display:flex;align-items:center;gap:7px;margin:0 12px 0 auto;font-size:16px;line-height:1.2;color:#b4b5be;white-space:nowrap}.loc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lcm{display:none}
+@media(max-width:860px){.loc{position:absolute;right:18px;top:17px;margin:0;gap:5px;font-size:15px}.loc svg{width:16px;height:16px}.lcd{display:none}.lcm{display:inline}}@media(max-width:374px){.top{flex-wrap:wrap;gap:0}.loc{position:static;flex:0 0 100%;padding-bottom:5px}.lcd{display:inline}.lcm{display:none}}@media(min-width:861px) and (max-width:1000px){.lcd{display:none}.lcm{display:inline}}.top .btn{flex:none;white-space:nowrap}
