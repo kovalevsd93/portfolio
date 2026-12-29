@@ -189,9 +189,6 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 /* короткий ярлык папки не вылезает за левый край карточки */
 .tab{clip-path:inset(0 -120px 0 0 round 24px 0 0 0)}@media(max-width:640px){#f-plat .tab{clip-path:none}}
 /* третий проект: широкая карточка, колонки совпадают с двумя карточками выше */
-.pjw .pjf h3{height:auto;font-weight:600;font-size:clamp(27px,2.7vw,38px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-@media(min-width:861px){.pj.pjw{display:flex;grid-column:1/-1;grid-row:auto;margin-top:var(--g)}.pjw .pjf{--q:clamp(22px,2.6vw,36px);display:grid;grid-template:"a b" 1fr "m b" auto/minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--g) + 2*var(--q))}.pwa{grid-area:a}.pwa :is(h3,h4){margin-right:calc(-1*var(--g) - var(--q))}.pwb{grid-area:b}.pjw .pjm{grid-area:m}.pjw .pjn{display:grid;grid-template-rows:none;margin-top:0;padding-top:0;border-top:0}.pjw .pjc{margin-bottom:0!important}
-.pjw .pjb i{width:20%}.pjw .pjb img:nth-of-type(1){left:2.5%;width:31%}.pjw .pjb img:nth-of-type(2){left:33%;top:20%;width:33%;transform:rotate(1.5deg)}.pjw .pjb img:nth-of-type(3){right:3%;top:24%;width:31%;transform:rotate(4deg)}.pjw:hover .pjb img:nth-of-type(2){transform:translateY(-6px) rotate(1.5deg)}.pjw:hover .pjb img:nth-of-type(3){transform:translateY(-10px) rotate(5deg)}}
 .csn{margin:clamp(24px,3vw,40px) 0 14px;font-size:clamp(24px,2.6vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
 #azmview h1{max-width:23ch;font-size:clamp(30px,4.4vw,60px)}
 .csd.cst article{grid-column:span 6}@media(min-width:861px){.cst article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,3.4vw,52px)}.cst .flow{grid-column:1/-1}.cst h3,.cst p{margin:0}}
@@ -204,7 +201,6 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 .amr{display:block;min-height:50px;margin:16px auto 0;padding:0 26px;border:0;border-radius:14px;background:var(--up);color:var(--ink);font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer}.amr[hidden]{display:none}.amr:hover{background:#34343a}
 @media(max-width:640px){.atb{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.atb::-webkit-scrollbar{display:none}.ash{max-height:560px}.ash.pan{overflow-x:auto;overflow-y:hidden}.ash.pan img{width:860px;max-width:none}}
 /* AI Content Production */
-.pj2{margin-top:clamp(56px,6vw,96px)}.pj2+.pjs .pjw:first-child{margin-top:0!important}
 .ytl{display:flex;align-items:center;gap:.42em}.yti{flex:none;display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:.4em;background:#d0382f;color:#fff}.yti svg{width:.9em;height:.9em}
 #ytview h1{max-width:23ch;font-size:clamp(30px,4.4vw,60px)}.csv#ytview .pjn{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fl7{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px}.fl7 li{position:relative;display:flex;align-items:center;justify-content:center;min-height:116px;padding:14px 8px;border-radius:18px;background:var(--up);text-align:center;font-size:17px;line-height:1.3;font-weight:500}.fl7 li+li::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
@@ -212,7 +208,6 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 .ytr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,3vw,44px)}.ytr article{display:flex;flex-direction:column;padding:clamp(16px,1.6vw,22px);border-radius:26px;background:linear-gradient(165deg,#232327,#131315 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.06)}.ytr img{display:block;width:100%;height:auto;border-radius:14px}.ytr p{margin:20px 0 6px;font-size:18px;line-height:1.45;color:#c9cad2}.ytr b{font-size:clamp(34px,3.6vw,52px);line-height:1.1;font-weight:600;letter-spacing:-.025em}.ytr span{margin-top:4px;font-size:18px;color:var(--soft)}.ytr .sum{justify-content:flex-end}.ytr .sum b{font-size:clamp(44px,5vw,72px)}.ytr .sum p{margin:12px 0 0}
 @media(max-width:860px){.ytr{grid-template-columns:minmax(0,1fr)}}
 .ytg img{display:block;width:100%;height:auto;border-radius:22px}
-@media(min-width:861px){.pjw .pwa{padding-bottom:28px}}
 @media(min-width:861px){.wide.yt3{grid-template-columns:repeat(3,minmax(0,1fr))}.yt3 img{border-radius:18px}}
 /* AI for E-commerce */
 .plt{display:inline-block;margin:4px 0 0;padding:4px 11px;border-radius:12px;background:var(--up);color:var(--ink);font-size:.94em;white-space:nowrap}
@@ -254,8 +249,7 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(max-width:860px){.wns{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px}.wn{grid-row:auto;grid-template-rows:none}.wn h3{margin:18px 0 10px}.wn p{font-size:17px}.wn small{margin-top:16px;padding-top:14px}}
 /* достижения словами */
 .pjr{list-style:none;margin:0 0 28px;padding:0 0 28px;border-bottom:1px solid var(--line)}.pjr li{padding:13px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.35;font-weight:600}.pjr li:first-child{padding-top:0;border-top:0}.pjr li:last-child{padding-bottom:0}
-.pjn+.pjr{margin-top:0}.pjw .pjn:has(+.pjr){margin-bottom:20px;padding-bottom:20px}
-@media(max-width:860px){.pwb>.pjr:first-child{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}}
+.pjn+.pjr{margin-top:0}
 .csv .pjr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px);margin:clamp(30px,4vw,52px) 0;padding:0;border:0}.csv .pjr li,.csv .pjr li:first-child{padding:18px 0;border-top:1px solid var(--line);font-size:clamp(19px,1.7vw,24px)}.csv .pjn+.pjr{margin-top:0}.csv .pjn:has(+.pjr){grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0;border-bottom:0}
 @media(max-width:860px){.csv .pjr{grid-template-columns:minmax(0,1fr)}.csv .pjr li,.csv .pjr li:first-child{padding:14px 0}}
 /* обо мне: рассказ; как работаем: четыре шага */
@@ -296,4 +290,8 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 @media(max-width:560px){.lds{--e:14px}#tech .reels{margin-inline:-14px;padding-inline:14px;scroll-padding:14px}}
 #redbrandview .gd.st{grid-template-columns:1fr 1fr}#redbrandview .gd.st figure{grid-column:auto;padding:clamp(14px,3.4vw,48px);border-radius:24px;background:linear-gradient(165deg,#232327,#131315 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.06)}#redbrandview .gd.st .f{max-width:340px;margin:auto;aspect-ratio:9/16}
 .fm:hover{box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.06)}.fmr{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.wn.fm small{display:block;margin:0;padding:0;border:0}.fmr b{display:block;margin-top:8px;font-size:19px;line-height:1.4;font-weight:600;text-wrap:balance}
-.abn{margin-top:clamp(18px,2vw,28px);font-size:clamp(21px,2.5vw,36px);line-height:1.32;letter-spacing:-.015em;font-weight:600}.abn+.abl{margin-top:4px;color:#c9cad2;max-width:none}
+/* компактные кейсы под двумя главными */
+.pk .pjf h3{height:auto;margin-bottom:0;font-weight:600;font-size:clamp(23px,2.3vw,32px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}.pjf .pjk+.pkr{margin-top:22px}.pk .pjf .pjk{margin-top:8px;font-size:18px}.pkr{padding-top:22px;border-top:1px solid var(--line)}.pkr :is(.pjr,.pjn){margin:0;padding:0;border:0}.pk .pjf .pjm{margin-top:24px}
+@media(min-width:861px){.pj.pk{grid-row:span 5;margin-top:var(--g)}.pk .pjb{height:calc(var(--u)*30)}.pk .pjf{grid-row:span 4}.pk .pjn{display:grid;grid-template-rows:none!important;grid-row:auto}}
+@media(min-width:1101px){.pk .p3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk .p3 li{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}}
+.pk .pjk:has(.plt){display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.pk .plt{margin:0}@media(min-width:861px){.pk .plt{margin:-5px 0}}.pk .p3{margin:0;padding:0;border:0}.pk .ytl{line-height:1.15}.pk .yti{margin-block:-.2em}
