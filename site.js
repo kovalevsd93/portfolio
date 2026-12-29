@@ -98,14 +98,25 @@ if(m){const s=m.previousElementSibling,o=s.classList.toggle('all');m.textContent
 document.addEventListener('load',e=>{if(e.target.closest?.('.ash'))azmFit()},true);addEventListener('resize',azmFit);
 $('azl').innerHTML=azmApp();azmFit();
 $('avl').innerHTML=['chat','map','alalia','mama','zprr'].map(rl).join('');
-/* лента сайтов: едет сама, внутри окна листается страница; палец или курсор её останавливает */
-{const el=$('ldl'),one=i=>{const x=by(i),k=siteV(x);return`<a class="ld" href="${go(x)}"><div class="br dev">${bar(x)}</div><div class="scr"><video class="tv" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="video/t/${k}0.jpg" src="video/t/${k}.mp4"></video></div></div><b>${x.t}</b><span>${x.s}</span></a>`},L=['s-year','s-rech','s-kpt','s-online'];
-el.innerHTML=L.map(one).join('');
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting&&!calm?v.play().catch(()=>{}):v.pause()}),{threshold:.15});el.querySelectorAll('video').forEach(v=>seen.observe(v));
-let hold=0,over=false,vis=false,x=0,last=0,id=0;const wait=ms=>{hold=performance.now()+ms};
-const step=t=>{id=0;if(!vis)return;const dt=Math.min(50,t-last);last=t;if(over||t<hold||dl.open)x=el.scrollLeft;else{x+=dt*.045;const f=el.children[0],w=el.children[1].offsetLeft-f.offsetLeft;/* уехавшее окно встаёт в конец */if(x>=w+el.children[0].offsetLeft){x-=w;el.append(f)}el.scrollLeft=x}id=requestAnimationFrame(step)};
-if(!calm){el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});el.addEventListener('pointerleave',()=>{over=false});el.addEventListener('focusin',()=>wait(6e3));['touchstart','touchmove','touchend','wheel'].forEach(n=>el.addEventListener(n,()=>wait(2500),{passive:true}));
-new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis&&!id){last=performance.now();id=requestAnimationFrame(step)}}).observe(el)}}
+/* лента сайтов: едет сама и слушается пальца с инерцией; внутри окна страница плавно листается целиком */
+{const el=$('ldl'),H={'s-year':[1280,5200],'s-rech':[1280,5105],'s-kpt':[1280,5365],'s-online':[1280,4800]},
+one=i=>{const x=by(i),k=siteV(x),[w,h]=H[i];return`<a class="ld" href="${go(x)}" draggable="false"><div class="br">${bar(x)}</div><div class="scr"><picture><source media="(max-width:860px)" srcset="img/lp-${k}-m.webp"><img class="lpg" src="img/lp-${k}.webp" width="${w}" height="${h}" alt="" draggable="false" decoding="async"></picture></div></div><b>${x.t}</b><span>${x.s}</span></a>`};
+el.innerHTML=Object.keys(H).map(one).join('');
+const C=[...el.children],SPD=calm?0:.045,DEC=420;let L=[],W=0,T=1,E=0,x=0,v=SPD,vis=false,over=false,foc=false,last=0,id=0,d=null,moved=false;
+const fit=()=>{L=C.map(c=>c.offsetLeft);W=C[0].offsetWidth;E=L[0];T=(L[1]-L[0])*C.length;draw()};
+const draw=()=>C.forEach((c,i)=>{const p=((L[i]-E-x+W+E)%T+T)%T-W-E;c.style.transform=`translate3d(${(p-L[i]+E).toFixed(3)}px,0,0)`});
+const step=t=>{id=0;if(!vis)return;const dt=Math.min(50,t-last);last=t;if(!d){const to=over||foc||dl.open?0:SPD;v=to+(v-to)*Math.exp(-dt/DEC);x+=v*dt;draw()}id=requestAnimationFrame(step)};
+el.addEventListener('pointerdown',e=>{if(e.button)return;d={id:e.pointerId,x:e.clientX,x0:x,h:[[e.timeStamp,e.clientX]]};moved=false;v=0});
+el.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const m=e.clientX-d.x;if(!moved&&Math.abs(m)>6){moved=true;d.x=e.clientX;el.setPointerCapture(d.id);el.classList.add('drag')}if(moved){x=d.x0-(e.clientX-d.x);d.h.push([e.timeStamp,e.clientX]);d.h=d.h.filter(q=>e.timeStamp-q[0]<100);draw()}});
+const up=e=>{if(!d||e.pointerId!==d.id)return;const a=d.h[0],b=d.h[d.h.length-1];v=moved&&b[0]>a[0]&&e.timeStamp-b[0]<80?Math.max(-4,Math.min(4,-(b[1]-a[1])/(b[0]-a[0]))):0;d=null;el.classList.remove('drag');foc=false};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);el.addEventListener('dragstart',e=>e.preventDefault());
+el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();v=0;x+=e.deltaX;draw()},{passive:false});
+el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});el.addEventListener('pointerleave',()=>{over=false});
+el.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&e.target===el){e.preventDefault();v=k*1.4}});
+el.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;foc=true;const i=C.indexOf(e.target);if(i>=0){v=0;x=L[i]-E;draw()}el.scrollLeft=0});el.addEventListener('focusout',()=>{foc=false});el.addEventListener('scroll',()=>{el.scrollLeft=0});
+new ResizeObserver(fit).observe(el);
+new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;el.classList.toggle('run',vis);if(vis&&!id){last=performance.now();id=requestAnimationFrame(step)}}).observe(el)}
 const azmPage=()=>csTop('p-azm',`<div class="cs2 cs3"><div><h2>О&nbsp;проекте</h2><p>${AZM.about}</p></div><div><h2>Исходная точка</h2><p>${AZM.start}</p></div><div><h2>Моя роль</h2><p>${AZM.role}</p></div></div>`)+steps(AZM.work)+`
 <section><div class="w"><h2>Ключевые технологические решения</h2><div class="csd cst"><article><h3>${AZM.key[0][0]}</h3><p>${AZM.key[0][1]}</p>
 <ol class="flow"><li><h4>Источники данных</h4><ul><li>GetCourse</li><li>UTM‑метки</li><li>История продаж</li></ul></li><li><h4>API и&nbsp;обработка данных</h4></li><li><h4>Единый бизнес‑дашборд</h4><ul><li>Выручка</li><li>Конверсии</li><li>Динамика</li><li>Ученики</li></ul></li></ol></article>
