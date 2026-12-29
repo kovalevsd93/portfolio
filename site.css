@@ -316,3 +316,5 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 /* обо мне: три абзаца в ряд */
 .abp.ab3 p,.abp.ab3 p+p{margin:0}@media(min-width:1000px){.abp.ab3{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}}@media(max-width:999px){.abp.ab3{grid-template-columns:minmax(0,1fr);gap:18px}}
 #about .abt{grid-template-columns:minmax(0,1fr)}
+/* лендинги на внутренних страницах листаются как на главной */
+.scr.pg{container-type:size;cursor:pointer}.scr.pg.run .lpg{animation-play-state:running}.tour:has(.pg) .tl button::after{transition:transform .14s linear}
