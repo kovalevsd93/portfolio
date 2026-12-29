@@ -93,6 +93,7 @@ h1,h2,h3,.lt{word-spacing:.05em}.nm{flex:none;letter-spacing:-.03em}@media(max-w
 .wall>div{position:absolute;left:var(--x);top:50%;transform-style:preserve-3d;transform:translateZ(960px)}
 .wl{position:absolute;width:250px;left:-125px;top:0;height:0;transform:rotateY(calc(var(--a)*-14deg)) translateZ(-1100px)}
 .wl a{position:absolute;left:0;right:0;top:0;border-radius:12px;overflow:hidden;background:var(--up);box-shadow:0 0 0 1px rgb(255 255 255/.1);will-change:transform}.wl canvas{background:0 0/cover}.wl img,.wl video,.wl canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.wl .wc{position:absolute;inset:0;opacity:0;transition:opacity .45s cubic-bezier(.3,0,.2,1),transform .5s cubic-bezier(.16,1,.3,1)}.wl .wc.on{opacity:1}
 @media(hover:hover){.wl a:hover{box-shadow:0 0 0 3px #fff}.wl a:hover>*{transform:scale(1.05)}}
 .hero::before,.hero::after{content:"";position:absolute;inset:0;pointer-events:none}
 .hero::before{z-index:-1;background:linear-gradient(90deg,var(--bg) 26%,rgb(11 11 13/.74) 48%,rgb(11 11 13/.2) 62%,rgb(11 11 13/.12)),linear-gradient(rgb(11 11 13/.35),transparent 30%)}
@@ -361,3 +362,9 @@ h3.pj2{font-size:clamp(24px,2.6vw,38px);font-weight:500;line-height:1.15;letter-
 .me{margin:var(--g) 0 -84px}
 .hero::before{background:linear-gradient(var(--bg) calc(100% - var(--mh) - var(--g) - 14px),rgb(11 11 13/.16) calc(100% - var(--mh) - var(--g) + 40px))}}
 @media(max-width:480px){.hero{--sh:334px}}@media(max-width:409px){.hero{--sh:328px}}@media(max-width:389px){.hero{--sh:342px}}@media(max-width:374px){.hero{--sh:360px}}@media(max-width:345px){.hero{--sh:424px}}
+/* телефон: плашка с именем ниже и компактнее, видно больше корпуса; на айфоне между svh и плавающей панелью Safari есть запас, занимаем 16px */
+@media(max-width:860px){.hero{--fx:0px;--mh:clamp(200px,100svh - var(--sh) - var(--g) - 32px + var(--fx),min(109vw,526px))}.me{margin-bottom:-44px}.idm{padding-block:10px}
+.hero::before{background:linear-gradient(var(--bg) calc(100% - var(--mh) - var(--g) - 46px),rgb(11 11 13/.16) calc(100% - var(--mh) - var(--g) + 8px))}
+@supports(-webkit-touch-callout:none){.hero{--fx:16px}}}
+/* компьютер: пустые места текстового блока не закрывают кадры стены от курсора */
+@media(min-width:861px){.say{pointer-events:none}.say :is(h1,.lead,.mq,a,button){pointer-events:auto}}
